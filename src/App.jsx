@@ -6,6 +6,7 @@ import About from "./Components/About/About"
 import Projects from "./Components/Projects/Projects"
 import Footer from "./Components/Footer"
 import Resume from "./Components/Resume/ResumeNew";
+
 import {
   BrowserRouter as Router,
   Route,
