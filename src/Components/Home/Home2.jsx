@@ -77,7 +77,7 @@ function Home2() {
               </li>
               <li className="social-icons">
                 <a
-                  href="https://twitter.com/Soumyajit4419"
+                  href="/twitter.com/Vivek436"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour  home-social-icons"
@@ -97,7 +97,7 @@ function Home2() {
               </li>
               <li className="social-icons">
                 <a
-                  href="/"
+                  href="https://www.instagram.com/_vivek_sharma987/"
                   target="_blank"
                   rel="noreferrer"
                   className="icon-colour home-social-icons"
