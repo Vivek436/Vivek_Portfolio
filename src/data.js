@@ -139,7 +139,7 @@ export const projects = [
       "The site you're on — React + Vite with GSAP ScrollTrigger, Framer Motion and Lenis smooth scrolling for a motion-first experience.",
     tags: ["React", "GSAP", "Framer Motion", "Vite"],
     github: "https://github.com/Vivek436",
-    demo: null,
+    demo: "https://vivek-portfolio-rust-delta.vercel.app/",
     hue: 268,
   },
 ];
