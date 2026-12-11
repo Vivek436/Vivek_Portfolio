@@ -741,3 +741,91 @@ button:focus {
 .fork-btn-inner::after {
   display: none !important;
 }
+
+
+
+
+
+
+.resume__preview {
+  position: relative;
+  cursor: pointer;
+}
+
+.resume__preview_link {
+  display: block;
+  position: relative;
+  text-decoration: none;
+  color: inherit;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.resume__viewer {
+  position: relative;
+  overflow: hidden;
+  max-height: 680px;
+  background: #fff;
+  transition: transform 0.4s ease;
+}
+
+/* Bottom gradient fade */
+.resume__viewer::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 150px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(15, 15, 15, 0.75)
+  );
+  pointer-events: none;
+}
+
+/* Hover overlay */
+.resume__preview_overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  background: rgba(0, 0, 0, 0.12);
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.resume__preview_overlay span {
+  padding: 13px 22px;
+  border: 1px solid rgba(255,255,255,0.6);
+  border-radius: 50px;
+  color: #fff;
+  font-size: 12px;
+  letter-spacing: 1px;
+  background: rgba(0,0,0,0.55);
+}
+
+.resume__preview_link:hover .resume__preview_overlay {
+  opacity: 1;
+}
+
+/* Scroll indicator */
+.resume__scroll_hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 0;
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 0.3px;
+}
+
+.resume__scroll_line {
+  width: 32px;
+  height: 1px;
+  background: #c5ff36;
+}
