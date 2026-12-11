@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap } from "../lib/scroll";
 import { experience } from "../data";
 import SectionHeading from "./SectionHeading";
-
+// Testing automatic Vercel deployment
 export default function Experience() {
   const root = useRef(null);
 
