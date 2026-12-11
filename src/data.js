@@ -109,7 +109,7 @@ export const projects = [
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Vivek436",
     demo: "https://final-airbnb-frontend-k5zk.vercel.app/",
-    image: "/projects/airbnb.png",
+    image: "air-bnb.png",
     hue: 352,
   },
   {
@@ -132,7 +132,7 @@ export const projects = [
   tags: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
   github: "https://github.com/Vivek436",
   demo: "https://chat-application-eta-hazel-41.vercel.app/",
-  image: "src/assets/projects/chat-app.png",
+  image: "chat-appp.png",
   hue: 185,
 },
 
