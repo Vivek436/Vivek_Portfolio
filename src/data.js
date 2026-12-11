@@ -113,6 +113,17 @@ export const projects = [
     hue: 352,
   },
   {
+  title: "LMS Platform",
+  status: "Live",
+  description:
+    "Learning Management System with a responsive frontend, designed to provide an intuitive platform for accessing and managing online learning experiences.",
+  tags: ["React", "JavaScript", "Vercel"],
+  github: "https://github.com/Vivek436",
+  demo: "https://lms-frontend-app-fawn.vercel.app/",
+  image: "/projects/lms.png",
+  hue: 220,
+},
+  {
     title: "Payment Gateway",
     status: "Shipped",
     description:
