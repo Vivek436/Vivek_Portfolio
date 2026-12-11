@@ -109,6 +109,7 @@ export const projects = [
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Vivek436",
     demo: "https://airbnbclonefrontend-cyan.vercel.app/",
+    image: "/projects/airbnb.png",
     hue: 352,
   },
   {
