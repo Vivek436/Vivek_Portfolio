@@ -1,7 +1,7 @@
 import { lazy, Suspense } from "react";
 import { motion } from "framer-motion";
 import { FiDownload, FiExternalLink } from "react-icons/fi";
-import resumePdf from "../assets/Projects/VivekResume.pdf";
+import resumePdf from "../assets/Projects/Vivek Sharma - Resume.pdf";
 import SectionHeading from "./SectionHeading";
 import Magnetic from "./Magnetic";
 
