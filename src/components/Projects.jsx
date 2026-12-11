@@ -38,7 +38,14 @@ function ProjectCard({ project, index }) {
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
-      <div className="project__visual" data-cursor="View">
+           <a
+        className="project__visual"
+        href={project.demo || project.github}
+        target="_blank"
+        rel="noreferrer"
+        data-cursor="View"
+        aria-label={`Open ${project.title}`}
+      >
         <div className="project__browser">
           <span />
           <span />
@@ -47,7 +54,7 @@ function ProjectCard({ project, index }) {
         <span className="project__initials">{initials}</span>
         <span className="project__num">0{index + 1}</span>
         <motion.span className="project__glare" style={{ left: glareX }} aria-hidden="true" />
-      </div>
+      </a>
 
       <div className="project__body">
         <div className="project__head">
