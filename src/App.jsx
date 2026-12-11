@@ -1,51 +1,52 @@
-import React, { useState, useEffect } from "react";
-import Preloader from "./Components/Pre";
-import Navbar from "./Components/Navbar"
-import Home from "./Components/Home/Home";
-import About from "./Components/About/About"
-import Projects from "./Components/Projects/Projects"
-import Footer from "./Components/Footer"
-import Resume from "./Components/Resume/ResumeNew";
+import { useEffect, useState } from "react";
+import { AnimatePresence } from "framer-motion";
+import { initSmoothScroll, lockScroll, ScrollTrigger } from "./lib/scroll";
+import Preloader from "./components/Preloader";
+import Cursor from "./components/Cursor";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import GithubActivity from "./components/GithubActivity";
+import Resume from "./components/Resume";
+import Contact from "./components/Contact";
 
-import {
-  BrowserRouter as Router,
-  Route,
-  Routes,
-  Navigate
-} from "react-router-dom";
-import ScrollToTop from "./Components/ScrollToTop";
-import "./style.css";
-import "./App.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+export default function App() {
+  const [loading, setLoading] = useState(true);
 
-function App() {
-  const [load, upadateLoad] = useState(true);
+  useEffect(() => initSmoothScroll(), []);
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      upadateLoad(false);
-    }, 1200);
-
-    return () => clearTimeout(timer);
-  }, []);
+    lockScroll(loading);
+    if (!loading) {
+      window.scrollTo(0, 0);
+      // Layout settles after the preloader leaves — recompute trigger positions.
+      requestAnimationFrame(() => ScrollTrigger.refresh());
+    }
+  }, [loading]);
 
   return (
-    <Router>
-      <Preloader load={load} />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/project" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/resume" element={<Resume />} />
-          <Route path="*" element={<Navigate to="/"/>} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <>
+      <AnimatePresence mode="wait">
+        {loading && <Preloader key="pre" onDone={() => setLoading(false)} />}
+      </AnimatePresence>
+
+      <div className="grain" aria-hidden="true" />
+      <Cursor />
+      <Navbar ready={!loading} />
+
+      <main>
+        <Hero ready={!loading} />
+        <About />
+        <Skills />
+        <Experience />
+        <Projects />
+        <GithubActivity />
+        <Resume />
+        <Contact />
+      </main>
+    </>
   );
 }
-
-export default App;
