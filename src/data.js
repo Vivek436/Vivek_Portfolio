@@ -120,7 +120,7 @@ export const projects = [
   tags: ["React", "JavaScript", "Vercel"],
   github: "https://github.com/Vivek436",
   demo: "https://lms-frontend-app-fawn.vercel.app/",
-  image: "/projects/lms.png",
+  image: "lms.png",
   hue: 220,
 },
   
