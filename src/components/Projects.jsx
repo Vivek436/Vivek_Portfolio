@@ -1,4 +1,4 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import { FiGithub, FiArrowUpRight } from "react-icons/fi";
@@ -6,10 +6,20 @@ import { gsap } from "../lib/scroll";
 import { projects } from "../data";
 import SectionHeading from "./SectionHeading";
 
+// Live site ka screenshot URL (Microlink se, apne aap banta hai)
+function screenshotUrl(siteUrl) {
+  return (
+    `https://api.microlink.io/?url=${encodeURIComponent(siteUrl)}` +
+    `&screenshot=true&meta=false&embed=screenshot.url` +
+    `&viewport.width=1440&viewport.height=900`
+  );
+}
+
 function ProjectCard({ project, index }) {
   const rx = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
   const ry = useSpring(useMotionValue(0), { stiffness: 150, damping: 18 });
   const glareX = useTransform(ry, [-8, 8], ["0%", "100%"]);
+  const [shotFailed, setShotFailed] = useState(false);
 
   const onMove = (e) => {
     if (e.pointerType !== "mouse") return;
@@ -31,6 +41,10 @@ function ProjectCard({ project, index }) {
     .join("")
     .slice(0, 2);
 
+  // Manual image ho to wahi, warna live demo ka auto screenshot
+  const shot = project.image || (project.demo ? screenshotUrl(project.demo) : null);
+  const showShot = Boolean(shot) && !shotFailed;
+
   return (
     <motion.article
       className="project"
@@ -38,20 +52,29 @@ function ProjectCard({ project, index }) {
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
-           <a
-        className="project__visual"
+      <a
+        className={`project__visual ${showShot ? "has-shot" : ""}`}
         href={project.demo || project.github}
         target="_blank"
         rel="noreferrer"
         data-cursor="View"
         aria-label={`Open ${project.title}`}
       >
+        {showShot && (
+          <img
+            className="project__shot"
+            src={shot}
+            alt=""
+            loading="lazy"
+            onError={() => setShotFailed(true)}
+          />
+        )}
         <div className="project__browser">
           <span />
           <span />
           <span />
         </div>
-        <span className="project__initials">{initials}</span>
+        {!showShot && <span className="project__initials">{initials}</span>}
         <span className="project__num">0{index + 1}</span>
         <motion.span className="project__glare" style={{ left: glareX }} aria-hidden="true" />
       </a>
