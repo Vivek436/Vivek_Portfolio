@@ -51,13 +51,23 @@ export const skillGroups = [
 ];
 
 export const experience = [
-  {
-    role: "Junior Software Developer",
-    company: "ShauryaSoft pvt. ltd.",
-    place:"Zirakpur, Punjab",
-    period: "Nov 2025 — Present",
-    points: []
-  },
+
+{
+  role: "Junior Software Developer",
+  company: "Shaurya Software",
+  place: "Zirakpur, Punjab",
+  period: "Nov 2025 — Present",
+  points: [
+    "Developing and maintaining a comprehensive School ERP platform using Next.js, React.js, JavaScript, and modern frontend technologies.",
+    "Building responsive and reusable UI components for various ERP modules, ensuring a consistent user experience across the application.",
+    "Working on multiple school management modules including Student Management, Admissions, CRM, HR & Payroll, Inventory, Library, and Parent Dashboard.",
+    "Integrating REST APIs and managing dynamic application data using TanStack Query for efficient data fetching and state synchronization.",
+    "Implementing interactive dashboards, data tables, forms, filters, and complex UI workflows to streamline school operations.",
+    "Collaborating with backend developers and UI/UX designers to develop scalable, maintainable, and user-friendly web applications.",
+    "Optimizing frontend performance, debugging issues, and ensuring responsive layouts across different devices."
+  ]
+},
+
   {
     role: "MERN Stack Developer — Intern",
     company: "Think Next Technologies",
