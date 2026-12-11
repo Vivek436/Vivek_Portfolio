@@ -52,6 +52,13 @@ export const skillGroups = [
 
 export const experience = [
   {
+    role: "Junior Software Developer",
+    company: "ShauryaSoft pvt. ltd.",
+    place:"Zirakpur, Punjab",
+    period: "Nov 2025 — Present",
+    points: []
+  },
+  {
     role: "MERN Stack Developer — Intern",
     company: "Think Next Technologies",
     place: "Mohali, India",
