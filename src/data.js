@@ -108,7 +108,7 @@ export const projects = [
       "Property listing and booking platform with search and filters, responsive React UI and dynamic routing. Booking flow under active development.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Vivek436",
-    demo: https://airbnbclonefrontend-cyan.vercel.app/,
+    demo: "https://airbnbclonefrontend-cyan.vercel.app/",
     hue: 352,
   },
   {
