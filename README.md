@@ -1,4 +1,4 @@
-# Vivek Sharma — Portfolio
+d# Vivek Sharma — Portfolio
 
 Personal portfolio built with React + Vite, animated with GSAP (ScrollTrigger), Framer Motion and Lenis smooth scrolling.
 
