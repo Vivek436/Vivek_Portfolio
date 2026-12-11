@@ -21,30 +21,39 @@ export default function ResumeViewer({ file }) {
   }, []);
 
   return (
-    <div ref={box} className="resume__viewer">
-      {failed ? (
-        <div className="resume__loading">
-          Preview unavailable —{" "}
-          <a href={file} target="_blank" rel="noreferrer">
-            open the PDF
-          </a>
-        </div>
-      ) : (
-        width > 0 && (
-          <Document
-            file={file}
-            loading={<div className="resume__loading">Loading resume…</div>}
-            onLoadError={() => setFailed(true)}
-          >
-            <Page
-              pageNumber={1}
-              width={width}
-              loading={null}
-              onRenderSuccess={() => ScrollTrigger.refresh()}
-            />
-          </Document>
-        )
-      )}
-    </div>
+    <a
+      href={file}
+      target="_blank"
+      rel="noreferrer"
+      className="resume__preview_link"
+      aria-label="Open resume in full screen"
+    >
+      <div ref={box} className="resume__viewer">
+        {failed ? (
+          <div className="resume__loading">Preview unavailable — click to open the PDF</div>
+        ) : (
+          width > 0 && (
+            <Document
+              file={file}
+              loading={<div className="resume__loading">Loading resume…</div>}
+              onLoadError={() => setFailed(true)}
+            >
+              <Page
+                pageNumber={1}
+                width={width}
+                loading={null}
+                renderTextLayer={false}
+                renderAnnotationLayer={false}
+                onRenderSuccess={() => ScrollTrigger.refresh()}
+              />
+            </Document>
+          )
+        )}
+      </div>
+
+      <div className="resume__preview_overlay">
+        <span>OPEN IN FULL SCREEN ↗</span>
+      </div>
+    </a>
   );
 }
