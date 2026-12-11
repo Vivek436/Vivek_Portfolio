@@ -853,3 +853,20 @@ button:focus {
 .resume__preview_link:hover .resume__viewer {
   transform: scale(1.01);
 }
+/* Custom cursor mouse events ko block na kare */
+.cursor,
+.cursor-dot,
+.cursor-ring,
+.custom-cursor,
+[class*="cursor"]:not(.Typewriter__cursor) {
+  pointer-events: none !important;
+}
+
+/* Overlay ko pakka sabse upar rakho */
+.resume__preview_link .resume__preview_overlay {
+  z-index: 10 !important;
+}
+
+.resume__preview_link:hover .resume__preview_overlay {
+  opacity: 1 !important;
+}
