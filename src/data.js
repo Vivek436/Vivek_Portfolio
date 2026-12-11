@@ -103,12 +103,12 @@ export const experience = [
 export const projects = [
   {
     title: "Airbnb Clone",
-    status: "In progress",
+    status: "Live",
     description:
       "Property listing and booking platform with search and filters, responsive React UI and dynamic routing. Booking flow under active development.",
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Vivek436",
-    demo: null,
+    demo: https://airbnbclonefrontend-cyan.vercel.app/,
     hue: 352,
   },
   {
