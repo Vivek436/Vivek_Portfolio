@@ -870,3 +870,8 @@ button:focus {
 .resume__preview_link:hover .resume__preview_overlay {
   opacity: 1 !important;
 }
+a.project__visual {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
