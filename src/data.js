@@ -123,6 +123,19 @@ export const projects = [
   image: "/projects/lms.png",
   hue: 220,
 },
+  
+{
+  title: "Real-Time Chat Application",
+  status: "Live",
+  description:
+    "Real-time messaging application with a responsive chat interface, enabling users to connect and communicate through an interactive messaging experience.",
+  tags: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
+  github: "https://github.com/Vivek436",
+  demo: "https://chat-application-eta-hazel-41.vercel.app/",
+  image: "/projects/chat-app.png",
+  hue: 185,
+},
+
   {
     title: "Payment Gateway",
     status: "Shipped",
