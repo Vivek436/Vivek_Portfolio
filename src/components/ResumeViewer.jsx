@@ -26,6 +26,7 @@ export default function ResumeViewer({ file }) {
       target="_blank"
       rel="noreferrer"
       className="resume__preview_link"
+      data-cursor="Open"
       aria-label="Open resume in full screen"
     >
       <div ref={box} className="resume__viewer">
