@@ -829,3 +829,27 @@ button:focus {
   height: 1px;
   background: #c5ff36;
 }
+/* Overlay PDF canvas aur bottom gradient ke upar dikhe */
+.resume__preview_overlay {
+  z-index: 5;
+}
+
+.resume__preview_link {
+  cursor: pointer;
+}
+
+.resume__preview_overlay span {
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+  transform: translateY(8px);
+  transition: transform 0.3s ease;
+}
+
+.resume__preview_link:hover .resume__preview_overlay span {
+  transform: translateY(0);
+}
+
+/* Hover par halka zoom */
+.resume__preview_link:hover .resume__viewer {
+  transform: scale(1.01);
+}
