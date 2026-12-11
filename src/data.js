@@ -132,7 +132,7 @@ export const projects = [
   tags: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
   github: "https://github.com/Vivek436",
   demo: "https://chat-application-eta-hazel-41.vercel.app/",
-  image: "/projects/chat-app.png",
+  image: "/projects/Screenshot 2026-12-11 170942.png",
   hue: 185,
 },
 
