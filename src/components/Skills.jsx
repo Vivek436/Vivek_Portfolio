@@ -56,7 +56,7 @@ const marqueeB = [
 ];
 
 function Marquee({ items, reverse }) {
-  // Content is duplicated so the CSS loop is seamless.
+  // Content is duplicated so the CSS loop is seamless..
   const row = [...items, ...items];
   return (
     <div className={`marquee ${reverse ? "marquee--reverse" : ""}`}>
