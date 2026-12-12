@@ -1,7 +1,7 @@
 import { useSyncExternalStore } from "react";
 
 // The initial theme is set by an inline script in index.html (before first
-// paint, so there is no flash). This module only reads and changes it.
+// paint, so there is no flash). This module only reads and changes it..
 const KEY = "theme";
 const EVENT = "themechange";
 const COLORS = { dark: "#0b0b0c", light: "#f4f4ef" };
