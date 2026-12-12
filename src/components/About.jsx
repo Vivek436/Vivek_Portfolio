@@ -2,7 +2,7 @@ import { useRef } from "react";
 import { motion } from "framer-motion";
 import { useGSAP } from "@gsap/react";
 import { gsap } from "../lib/scroll";
-import { about, stats } from "../data";
+import { about, now, stats } from "../data";
 import SectionHeading from "./SectionHeading";
 
 export default function About() {
@@ -71,9 +71,9 @@ export default function About() {
           >
             <p className="mono-label">Currently</p>
             <ul>
-              <li>Building an Airbnb clone with the MERN stack</li>
-              <li>Exploring React Native for mobile</li>
-              <li>Looking for a full-time developer role</li>
+              {now.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
             </ul>
           </motion.div>
         </div>
