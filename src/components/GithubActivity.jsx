@@ -4,7 +4,7 @@ import SectionHeading from "./SectionHeading";
 import LazyMount from "./LazyMount";
 import { useTheme } from "../lib/theme";
 
-// The calendar pulls in date-fns; load it only when the section is near.
+// The calendar pulls in date-fns; load it only when the section is near..
 const GitHubCalendar = lazy(() => import("react-github-calendar"));
 
 const theme = {
