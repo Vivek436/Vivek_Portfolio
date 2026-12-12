@@ -29,7 +29,7 @@ export default function Navbar({ ready }) {
     setScrolled(y > 40);
   });
 
-  // Highlight the link of the section currently in view.
+  // Highlight the link of the section currently in view..
   useEffect(() => {
     const io = new IntersectionObserver(
       (entries) => {
