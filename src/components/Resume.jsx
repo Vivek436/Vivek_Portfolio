@@ -6,7 +6,7 @@ import SectionHeading from "./SectionHeading";
 import Magnetic from "./Magnetic";
 import LazyMount from "./LazyMount";
 
-// pdf.js is heavy — load it only when this section scrolls near the viewport.
+// pdf.js is heavy — load it only when this section scrolls near the viewport..
 const ResumeViewer = lazy(() => import("./ResumeViewer"));
 
 export default function Resume() {
