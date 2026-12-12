@@ -10,7 +10,7 @@ export default function About() {
 
   useGSAP(
     () => {
-      // Words light up one by one as you scroll through the paragraph.
+      // Words light up one by one as you scroll through the paragraph..
       gsap.fromTo(
         ".about__text .word",
         { opacity: 0.12 },
