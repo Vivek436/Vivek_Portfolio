@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { useGSAP } from "@gsap/react";
-import { FiGithub, FiArrowUpRight } from "react-icons/fi";
+import { FiGithub, FiArrowUpRight, FiLock, FiServer } from "react-icons/fi";
 import { gsap } from "../lib/scroll";
 import { projects } from "../data";
 import SectionHeading from "./SectionHeading";
@@ -25,6 +25,9 @@ function ProjectCard({ project, index }) {
   };
 
   const { hue } = project;
+  // Private projects have nothing to link to — render the visual as a plain box.
+  const href = project.demo || project.github;
+  const Visual = href ? "a" : "div";
   const initials = project.title
     .split(" ")
     .map((w) => w[0])
@@ -38,34 +41,51 @@ function ProjectCard({ project, index }) {
       onPointerMove={onMove}
       onPointerLeave={reset}
     >
-      <a
+      <Visual
         className={`project__visual ${project.image ? "has-shot" : ""}`}
-        href={project.demo || project.github}
-        target="_blank"
-        rel="noreferrer"
-        data-cursor="View"
-        aria-label={`Open ${project.title}`}
+        {...(href
+          ? {
+              href,
+              target: "_blank",
+              rel: "noreferrer",
+              "data-cursor": "View",
+              "aria-label": `Open ${project.title}`,
+            }
+          : {})}
       >
         {project.image && (
-          <img  style={{
-              width: "100%",
-            }}
-            className="project__shot" src={project.image} alt="" loading="lazy" />
+          <img
+            className="project__shot"
+            src={`/${project.image}`}
+            width={project.width}
+            height={project.height}
+            alt={`Screenshot of ${project.title}`}
+            loading="lazy"
+            decoding="async"
+          />
         )}
         <div className="project__browser">
           <span />
           <span />
           <span />
         </div>
-        {!project.image && <span className="project__initials">{initials}</span>}
+        {!project.image && (
+          <span className="project__initials">{initials}</span>
+        )}
         <span className="project__num">0{index + 1}</span>
-        <motion.span className="project__glare" style={{ left: glareX }} aria-hidden="true" />
-      </a>
+        <motion.span
+          className="project__glare"
+          style={{ left: glareX }}
+          aria-hidden="true"
+        />
+      </Visual>
 
       <div className="project__body">
         <div className="project__head">
           <h3>{project.title}</h3>
-          <span className={`project__status ${project.status === "In progress" ? "is-wip" : ""}`}>
+          <span
+            className={`project__status ${project.status === "In progress" ? "is-wip" : ""}`}
+          >
             {project.status}
           </span>
         </div>
@@ -76,11 +96,28 @@ function ProjectCard({ project, index }) {
           ))}
         </ul>
         <div className="project__links">
-          <a href={project.github} target="_blank" rel="noreferrer">
-            <FiGithub /> Code
-          </a>
+          {project.private && (
+            <span className="project__private">
+              <FiLock /> Private codebase — happy to walk through it
+            </span>
+          )}
+          {project.github && (
+            <a href={project.github} target="_blank" rel="noreferrer">
+              <FiGithub /> {project.api ? "Frontend" : "Code"}
+            </a>
+          )}
+          {project.api && (
+            <a href={project.api} target="_blank" rel="noreferrer">
+              <FiServer /> API
+            </a>
+          )}
           {project.demo && (
-            <a href={project.demo} target="_blank" rel="noreferrer" className="is-primary">
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noreferrer"
+              className="is-primary"
+            >
               Live demo <FiArrowUpRight />
             </a>
           )}
@@ -98,35 +135,39 @@ export default function Projects() {
     () => {
       const mm = gsap.matchMedia();
       // Desktop: pin the section and scroll the cards horizontally.
-      mm.add("(min-width: 960px) and (prefers-reduced-motion: no-preference)", () => {
-        const distance = () => track.current.scrollWidth - window.innerWidth + 64;
-        gsap.to(track.current, {
-          x: () => -distance(),
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".work__pin",
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 1,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-          },
-        });
-        gsap.to(".work__progress span", {
-          scaleX: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: ".work__pin",
-            start: "top top",
-            end: () => `+=${distance()}`,
-            scrub: true,
-          },
-        });
-      });
+      mm.add(
+        "(min-width: 960px) and (prefers-reduced-motion: no-preference)",
+        () => {
+          const distance = () =>
+            track.current.scrollWidth - window.innerWidth + 64;
+          gsap.to(track.current, {
+            x: () => -distance(),
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".work__pin",
+              start: "top top",
+              end: () => `+=${distance()}`,
+              pin: true,
+              scrub: 1,
+              invalidateOnRefresh: true,
+              anticipatePin: 1,
+            },
+          });
+          gsap.to(".work__progress span", {
+            scaleX: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".work__pin",
+              start: "top top",
+              end: () => `+=${distance()}`,
+              scrub: true,
+            },
+          });
+        },
+      );
       return () => mm.revert();
     },
-    { scope: root }
+    { scope: root },
   );
 
   return (
