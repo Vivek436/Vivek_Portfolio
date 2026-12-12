@@ -226,6 +226,7 @@ export const projects = [
     tags: ["React", "GSAP", "Framer Motion", "Vite"],
     github: "https://github.com/Vivek436/Vivek_Portfolio",
     demo: "https://vivek-portfolio-rust-delta.vercel.app/",
+    image:"portfolio.png",
     hue: 268,
   },
   {
