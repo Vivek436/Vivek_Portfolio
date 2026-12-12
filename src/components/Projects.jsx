@@ -47,7 +47,10 @@ function ProjectCard({ project, index }) {
         aria-label={`Open ${project.title}`}
       >
         {project.image && (
-          <img className="project__shot" src={project.image} alt="" loading="lazy" />
+          <img  style={{
+              width: "100%",
+            }}
+            className="project__shot" src={project.image} alt="" loading="lazy" />
         )}
         <div className="project__browser">
           <span />
