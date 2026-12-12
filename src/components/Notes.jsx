@@ -42,7 +42,7 @@ function Note({ note, index }) {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.45, ease }}
-            // Page height changed — keep scroll-triggered sections in sync.
+            // Page height changed — keep scroll-triggered sections in sync..
             onAnimationComplete={() => ScrollTrigger.refresh()}
           >
             <div className="note__content">
