@@ -203,7 +203,7 @@ export const projects = [
     github: "https://github.com/Vivek436/Chat_Application_frontend",
     api: "https://github.com/Vivek436/Chat_Application_backend",
     demo: "https://final-chat-frontend.vercel.app/",
-    image: "chat-appp.png",
+    image: "chat-app.png",
     width: 1280,
     height: 632,
     hue: 185,
