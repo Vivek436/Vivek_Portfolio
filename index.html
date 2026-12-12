@@ -1,29 +1,126 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/favicon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <title>Vivek Sharma — Frontend & MERN Stack Developer | React, Next.js</title>
     <meta
       name="description"
-      content="Vivek Sharma — MERN stack developer from Karnal, India. Building fast, responsive web apps with React, Node.js, Express and MongoDB."
+      content="Vivek Sharma — frontend & MERN stack developer from Karnal, India. Building fast, responsive web apps with React, Next.js, Redux Toolkit, RTK Query, Node.js and MongoDB."
     />
-    <meta property="og:title" content="Vivek Sharma — MERN Stack Developer" />
+    <meta name="author" content="Vivek Sharma" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href="https://vivek-portfolio-rust-delta.vercel.app/" />
+
+    <!-- Theme: applied before first paint so there's no flash of the wrong theme -->
+    <meta name="theme-color" content="#0b0b0c" />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") {
+            document.documentElement.dataset.theme = t;
+            if (t === "light")
+              document.querySelector('meta[name="theme-color"]').content = "#f4f4ef";
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Open Graph (LinkedIn, WhatsApp, Facebook previews) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Vivek Sharma" />
+    <meta property="og:url" content="https://vivek-portfolio-rust-delta.vercel.app/" />
+    <meta property="og:title" content="Vivek Sharma — Frontend & MERN Stack Developer" />
     <meta
       property="og:description"
-      content="Portfolio of Vivek Sharma, MERN stack developer building responsive web apps."
+      content="React, Next.js and MERN developer building responsive, production-ready web apps. See my work, experience and resume."
     />
+    <meta property="og:image" content="https://vivek-portfolio-rust-delta.vercel.app/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vivek Sharma — Frontend & MERN Stack Developer" />
+    <meta property="og:locale" content="en_IN" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vivek Sharma — Frontend & MERN Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="React, Next.js and MERN developer building responsive, production-ready web apps."
+    />
+    <meta name="twitter:image" content="https://vivek-portfolio-rust-delta.vercel.app/og-image.png" />
+
+    <!-- Structured data: helps Google show a rich result for name searches -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Vivek Sharma",
+        "url": "https://vivek-portfolio-rust-delta.vercel.app/",
+        "image": "https://vivek-portfolio-rust-delta.vercel.app/og-image.png",
+        "jobTitle": "Frontend & MERN Stack Developer",
+        "worksFor": { "@type": "Organization", "name": "Shaurya Software" },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Karnal",
+          "addressRegion": "Haryana",
+          "addressCountry": "IN"
+        },
+        "alumniOf": { "@type": "CollegeOrUniversity", "name": "Govt. Polytechnic Umri" },
+        "knowsAbout": [
+          "JavaScript", "React", "Next.js", "Redux Toolkit", "RTK Query", "TanStack Query",
+          "Node.js", "Express.js", "MongoDB", "React Native", "Tailwind CSS"
+        ],
+        "sameAs": [
+          "https://github.com/Vivek436",
+          "https://www.linkedin.com/in/vivek-sharma-a77ab0385/",
+          "https://www.instagram.com/_vivek_sharma987/"
+        ]
+      }
+    </script>
+
+    <!-- Fonts: loaded without blocking first render -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
     />
-    <title>Vivek Sharma — MERN Stack Developer</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family: system-ui, sans-serif; padding: 40px; max-width: 640px">
+        <h1>Vivek Sharma — Frontend & MERN Stack Developer</h1>
+        <p>
+          React, Next.js, Redux Toolkit, RTK Query, Node.js and MongoDB developer from Karnal,
+          India. Currently building a School ERP at Shaurya Software.
+        </p>
+        <p>
+          <a href="https://github.com/Vivek436">GitHub</a> ·
+          <a href="https://www.linkedin.com/in/vivek-sharma-a77ab0385/">LinkedIn</a> ·
+          <a href="mailto:vivek654shar@gmail.com">vivek654shar@gmail.com</a>
+        </p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
