@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { testimonials } from "../data";
 import SectionHeading from "./SectionHeading";
 
-/** Quotes from people I've worked with. Hidden until `testimonials` in data.js has entries. */
+/** Quotes from people I've worked with. Hidden until `testimonials` in data.js has entries.. */
 export default function Testimonials() {
   if (!testimonials.length) return null;
 
