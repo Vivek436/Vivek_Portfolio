@@ -51,10 +51,6 @@ export default function ResumeViewer({ file }) {
           )
         )}
       </div>
-
-      <div className="resume__preview_overlay">
-        <span>OPEN IN FULL SCREEN ↗</span>
-      </div>
     </a>
   );
 }
