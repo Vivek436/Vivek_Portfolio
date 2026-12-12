@@ -4,14 +4,15 @@ import { FiDownload, FiExternalLink } from "react-icons/fi";
 import resumePdf from "../assets/Projects/Vivek Sharma - Resume.pdf";
 import SectionHeading from "./SectionHeading";
 import Magnetic from "./Magnetic";
+import LazyMount from "./LazyMount";
 
-// pdf.js is heavy — load it only when this section renders.
+// pdf.js is heavy — load it only when this section scrolls near the viewport.
 const ResumeViewer = lazy(() => import("./ResumeViewer"));
 
 export default function Resume() {
   return (
     <section id="resume" className="section container resume">
-      <SectionHeading index="06" label="Resume">
+      <SectionHeading index="07" label="Resume">
         The <em>paper</em> version
       </SectionHeading>
 
@@ -48,9 +49,11 @@ export default function Resume() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
         >
-          <Suspense fallback={<div className="resume__loading">Loading resume…</div>}>
-            <ResumeViewer file={resumePdf} />
-          </Suspense>
+          <LazyMount fallback={<div className="resume__loading">Loading resume…</div>}>
+            <Suspense fallback={<div className="resume__loading">Loading resume…</div>}>
+              <ResumeViewer file={resumePdf} />
+            </Suspense>
+          </LazyMount>
         </motion.div>
       </div>
     </section>
