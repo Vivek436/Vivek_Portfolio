@@ -4,6 +4,7 @@ import { FiArrowUpRight, FiCopy, FiCheck } from "react-icons/fi";
 import { profile, socials } from "../data";
 import { scrollTo } from "../lib/scroll";
 import Magnetic from "./Magnetic";
+import ContactForm from "./ContactForm";
 
 export default function Contact() {
   const root = useRef(null);
@@ -32,13 +33,14 @@ export default function Contact() {
       <div className="container contact__inner">
         <div className="contact__lead">
           <p className="eyebrow">
-            <span className="eyebrow__num">07</span> / Contact
+            <span className="eyebrow__num">08</span> / Contact
           </p>
           <h2>
             Have an idea, a role,
             <br />
             or just want to say <em>hi?</em>
           </h2>
+          <ContactForm />
         </div>
 
         <div className="contact__actions">
