@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { FiSend, FiCheck, FiAlertCircle } from "react-icons/fi";
 import { profile } from "../data";
 
-// Free key from https://web3forms.com (enter your email → key arrives by mail).
+// Free key from https://web3forms.com (enter your email → key arrives by mail)..
 // Put it in a .env file as VITE_WEB3FORMS_KEY=... and in Vercel → Settings →
 // Environment Variables. Without a key the form falls back to opening the
 // visitor's mail app with everything pre-filled.
