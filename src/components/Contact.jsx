@@ -5,7 +5,7 @@ import { profile, socials } from "../data";
 import { scrollTo } from "../lib/scroll";
 import Magnetic from "./Magnetic";
 import ContactForm from "./ContactForm";
-
+//contact
 export default function Contact() {
   const root = useRef(null);
   const [copied, setCopied] = useState(false);
