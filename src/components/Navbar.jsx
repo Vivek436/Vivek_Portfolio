@@ -1,13 +1,16 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { scrollTo, lockScroll } from "../lib/scroll";
+import { FiMoon, FiSun } from "react-icons/fi";
 import { socials } from "../data";
+import { toggleTheme, useTheme } from "../lib/theme";
 
 const links = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Journey" },
   { id: "work", label: "Work" },
+  { id: "notes", label: "Notes" },
   { id: "resume", label: "Resume" },
   { id: "contact", label: "Contact" },
 ];
@@ -18,6 +21,7 @@ export default function Navbar({ ready }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const theme = useTheme();
 
   useMotionValueEvent(scrollY, "change", (y) => {
     const prev = scrollY.getPrevious() ?? 0;
@@ -82,19 +86,40 @@ export default function Navbar({ ready }) {
           ))}
         </nav>
 
-        <a href="#contact" className="nav__cta" onClick={(e) => go(e, "contact")}>
-          <span className="pulse-dot" /> Let's talk
-        </a>
+        <div className="nav__end">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            title={theme === "dark" ? "Light mode" : "Dark mode"}
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={theme}
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: 0.25 }}
+              >
+                {theme === "dark" ? <FiSun /> : <FiMoon />}
+              </motion.span>
+            </AnimatePresence>
+          </button>
 
-        <button
-          className={`nav__burger ${open ? "is-open" : ""}`}
-          onClick={() => setOpen((o) => !o)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-        >
-          <span />
-          <span />
-        </button>
+          <a href="#contact" className="nav__cta" onClick={(e) => go(e, "contact")}>
+            <span className="pulse-dot" /> Let's talk
+          </a>
+
+          <button
+            className={`nav__burger ${open ? "is-open" : ""}`}
+            onClick={() => setOpen((o) => !o)}
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+          >
+            <span />
+            <span />
+          </button>
+        </div>
       </motion.header>
 
       <AnimatePresence>
