@@ -1,21 +1,21 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence } from "framer-motion";
 import { initSmoothScroll, lockScroll, prefersReducedMotion, ScrollTrigger } from "./lib/scroll";
-// Folder is "Components" (capital C) — import paths must match exactly, or the
+// Folder is "components" (capital C) — import paths must match exactly, or the
 // build breaks on case-sensitive systems like Vercel/Linux.
-import Preloader from "./Components/Preloader";
-import Cursor from "./Components/Cursor";
-import Navbar from "./Components/Navbar";
-import Hero from "./Components/Hero";
-import About from "./Components/About";
-import Skills from "./Components/Skills";
-import Experience from "./Components/Experience";
-import Projects from "./Components/Projects";
-import Testimonials from "./Components/Testimonials";
-import GithubActivity from "./Components/GithubActivity";
-import Notes from "./Components/Notes";
-import Resume from "./Components/Resume";
-import Contact from "./Components/Contact";
+import Preloader from "./components/Preloader";
+import Cursor from "./components/Cursor";
+import Navbar from "./components/Navbar";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Skills from "./components/Skills";
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Testimonials from "./components/Testimonials";
+import GithubActivity from "./components/GithubActivity";
+import Notes from "./components/Notes";
+import Resume from "./components/Resume";
+import Contact from "./components/Contact";
 
 const SEEN_KEY = "preloader-seen";
 
