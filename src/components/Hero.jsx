@@ -4,7 +4,7 @@ import { useGSAP } from "@gsap/react";
 import { gsap, scrollTo } from "../lib/scroll";
 import { profile } from "../data";
 import Magnetic from "./Magnetic";
-// Same (latest) resume as the Resume section — one file, bundled once.
+// Same (latest) resume as the Resume section — one file, bundled once..
 import resumePdf from "../assets/Projects/Vivek Sharma - Resume.pdf";
 
 function useClock() {
