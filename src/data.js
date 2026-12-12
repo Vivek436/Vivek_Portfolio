@@ -285,7 +285,7 @@ export const notes = [
 // (e.g. from LinkedIn recommendations) — the section stays hidden while empty.
 export const testimonials = [
   //   {
-  //     quote: "Vivek picked up our ERP codebase quickly and ...",
+  //     quote: "Vivek picked up our ERP codebase quickly and ....",
   //     name: "Full Name",
   //     role: "Team Lead, Shaurya Software",
   //   },
