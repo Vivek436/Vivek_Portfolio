@@ -202,7 +202,7 @@ export const projects = [
     tags: ["React", "Node.js", "Express", "Socket.IO", "MongoDB"],
     github: "https://github.com/Vivek436/Chat_Application_frontend",
     api: "https://github.com/Vivek436/Chat_Application_backend",
-    demo: "https://chat-application-eta-hazel-41.vercel.app/",
+    demo: "https://final-chat-frontend.vercel.app/",
     image: "chat-appp.png",
     width: 1280,
     height: 632,
