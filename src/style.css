@@ -877,3 +877,13 @@ a.project__visual {
 }
 
 
+.skilltree .pill:not(.pill--root) {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.skilltree__wires {
+  pointer-events: none;
+}
