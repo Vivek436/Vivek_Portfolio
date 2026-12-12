@@ -25,7 +25,7 @@ function ProjectCard({ project, index }) {
   };
 
   const { hue } = project;
-  // Private projects have nothing to link to — render the visual as a plain box.
+  // Private projects have nothing to link to — render the visual as a plain box..
   const href = project.demo || project.github;
   const Visual = href ? "a" : "div";
   const initials = project.title
