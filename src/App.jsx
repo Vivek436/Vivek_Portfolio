@@ -20,7 +20,7 @@ import Contact from "./components/Contact";
 const SEEN_KEY = "preloader-seen";
 
 // Show the intro once per browser session — repeat visits and reloads go
-// straight to the content.
+// straight to the content.s
 function shouldShowPreloader() {
   if (prefersReducedMotion()) return false;
   try {
