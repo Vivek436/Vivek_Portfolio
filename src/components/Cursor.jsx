@@ -2,13 +2,16 @@ import { useEffect, useRef } from "react";
 import { gsap } from "../lib/scroll";
 
 /** Custom dot + ring cursor. Only on devices with a fine pointer. */
-export default function Cursor() {
+export default function Cursor({ enabled = true }) {
   const dot = useRef(null);
   const ring = useRef(null);
   const label = useRef(null);
 
   useEffect(() => {
-    if (!window.matchMedia("(pointer: fine)").matches) return;
+    if (!enabled || !window.matchMedia("(pointer: fine)").matches) {
+      document.documentElement.classList.remove("has-cursor");
+      return;
+    }
     document.documentElement.classList.add("has-cursor");
 
     const dx = gsap.quickTo(dot.current, "x", { duration: 0.1, ease: "power3" });
@@ -46,7 +49,7 @@ export default function Cursor() {
       document.documentElement.removeEventListener("pointerleave", leave);
       document.documentElement.removeEventListener("pointerenter", enter);
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <>
@@ -57,3 +60,6 @@ export default function Cursor() {
     </>
   );
 }
+
+
+
