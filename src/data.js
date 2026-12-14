@@ -41,7 +41,7 @@ export const about =
 export const stats = [
   { value: "1.5+", label: "Years in industry" },
   { value: "3", label: "Companies" },
-  { value: "6+", label: "Projects shipped" },
+  { value: "5+", label: "Projects shipped" },
 ];
 
 export const now = [
