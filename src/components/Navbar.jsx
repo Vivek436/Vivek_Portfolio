@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { scrollTo, lockScroll } from "../lib/scroll";
-import { FiMoon, FiSun } from "react-icons/fi";
+import { FiMoon, FiSun, FiMousePointer } from "react-icons/fi";
 import { socials } from "../data";
 import { toggleTheme, useTheme } from "../lib/theme";
 
@@ -15,12 +15,13 @@ const links = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function Navbar({ ready }) {
+export default function Navbar({ ready, cursorMode = "custom", onCursorModeChange }) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("");
+  const [cursorMenuOpen, setCursorMenuOpen] = useState(false);
   const theme = useTheme();
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -49,7 +50,12 @@ export default function Navbar({ ready }) {
   }, [open, ready]);
 
   useEffect(() => {
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setCursorMenuOpen(false);
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
@@ -87,6 +93,53 @@ export default function Navbar({ ready }) {
         </nav>
 
         <div className="nav__end">
+          <div className="cursor-control">
+            <button
+              className={`cursor-toggle ${cursorMenuOpen ? "is-open" : ""}`}
+              onClick={() => setCursorMenuOpen((value) => !value)}
+              aria-label="Choose cursor style"
+              aria-haspopup="menu"
+              aria-expanded={cursorMenuOpen}
+              title={`Cursor: ${cursorMode === "custom" ? "Custom" : "Normal"}`}
+            >
+              <FiMousePointer />
+            </button>
+            <AnimatePresence>
+              {cursorMenuOpen && (
+                <motion.div
+                  className="cursor-menu"
+                  role="menu"
+                  initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 8, scale: 0.96 }}
+                  transition={{ duration: 0.18 }}
+                >
+                  <span className="cursor-menu__label">CURSOR STYLE</span>
+                  <button
+                    role="menuitemradio"
+                    aria-checked={cursorMode === "normal"}
+                    className={cursorMode === "normal" ? "is-selected" : ""}
+                    onClick={() => { onCursorModeChange?.("normal"); setCursorMenuOpen(false); }}
+                  >
+                    <span className="cursor-preview cursor-preview--normal" />
+                    Normal cursor
+                    {cursorMode === "normal" && <span className="cursor-menu__check">✓</span>}
+                  </button>
+                  <button
+                    role="menuitemradio"
+                    aria-checked={cursorMode === "custom"}
+                    className={cursorMode === "custom" ? "is-selected" : ""}
+                    onClick={() => { onCursorModeChange?.("custom"); setCursorMenuOpen(false); }}
+                  >
+                    <span className="cursor-preview cursor-preview--custom" />
+                    Custom cursor
+                    {cursorMode === "custom" && <span className="cursor-menu__check">✓</span>}
+                  </button>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
           <button
             className="theme-toggle"
             onClick={toggleTheme}
