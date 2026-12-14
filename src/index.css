@@ -1573,14 +1573,134 @@ em {
   padding-top: clamp(60px, 8vw, 120px);
 }
 .github__card {
+  position: relative;
   padding: clamp(20px, 3vw, 36px);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: var(--surface);
+  background:
+    radial-gradient(120% 80% at 100% 0%, var(--glow), transparent 55%),
+    var(--surface);
   color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.6vw, 30px);
+  overflow: hidden;
+}
+.github__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.github__who {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.github__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line-strong);
+  color: var(--accent-text);
+  font-size: 20px;
+}
+.github__handle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--text);
+}
+.github__sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+.github__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text);
+  text-decoration: none;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    border-color 0.3s var(--ease);
+}
+.github__link:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.github__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.github__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--glass);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.github__stat:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+.github__stat-value {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(24px, 2.6vw, 34px);
+  line-height: 1.1;
+  color: var(--accent-text);
+}
+.github__stat-label {
+  font-size: 14px;
+  color: var(--text);
+}
+.github__stat-hint {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.github__calendar {
   overflow-x: auto;
   display: flex;
   justify-content: center;
+  padding-top: clamp(16px, 2vw, 24px);
+  border-top: 1px solid var(--line);
+}
+.github__calendar rect {
+  transition: opacity 0.2s;
+}
+.github__calendar rect:hover {
+  opacity: 0.7;
+}
+.github__foot {
+  margin: 0;
+  font-size: 13px;
+  text-align: center;
+}
+.github__foot strong {
+  color: var(--text);
+}
+@media (max-width: 760px) {
+  .github__stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .github__calendar {
+    justify-content: flex-start;
+  }
 }
 
 /* ============ Resume ============ */
@@ -1796,7 +1916,7 @@ em {
 }
 
 /* ============ Lazy GitHub calendar ============ */
-.github__card > div {
+.github__calendar > div {
   display: flex;
   justify-content: center;
 }
