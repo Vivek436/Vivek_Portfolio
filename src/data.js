@@ -217,28 +217,7 @@ export const projects = [
     github: "https://github.com/Vivek436/PaymentGateway",
     demo: null,
     hue: 200,
-  },
-  {
-    title: "This Portfolio",
-    status: "Live",
-    description:
-      "The site you're on — React + Vite with GSAP ScrollTrigger, Framer Motion and Lenis smooth scrolling, light/dark themes and a working contact form.",
-    tags: ["React", "GSAP", "Framer Motion", "Vite"],
-    github: "https://github.com/Vivek436/Vivek_Portfolio",
-    demo: "https://vivek-portfolio-rust-delta.vercel.app/",
-    image:"portfolio.png",
-    hue: 268,
-  },
-  {
-    title: "React Todo App",
-    status: "Live",
-    description:
-      "Task manager with add, edit, delete and mark-complete. React hooks for state and Local Storage for persistence.",
-    tags: ["React", "JavaScript", "Local Storage"],
-    github: "https://github.com/Vivek436/todoapplication",
-    demo: "https://todoapplication-blush.vercel.app/",
-    hue: 78,
-  },
+  }
 ];
 
 // Short tech notes shown in the "Notes" section. Edit freely — the section
