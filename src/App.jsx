@@ -18,6 +18,7 @@ import Resume from "./components/Resume";
 import Contact from "./components/Contact";
 
 const SEEN_KEY = "preloader-seen";
+const CURSOR_KEY = "portfolio-cursor-mode";
 
 // Show the intro once per browser session — repeat visits and reloads go
 // straight to the content.s
@@ -32,6 +33,22 @@ function shouldShowPreloader() {
 
 export default function App() {
   const [loading, setLoading] = useState(shouldShowPreloader);
+  const [cursorMode, setCursorMode] = useState(() => {
+    try {
+      return localStorage.getItem(CURSOR_KEY) || "custom";
+    } catch {
+      return "custom";
+    }
+  });
+
+  const changeCursorMode = (mode) => {
+    setCursorMode(mode);
+    try {
+      localStorage.setItem(CURSOR_KEY, mode);
+    } catch {
+      // Ignore unavailable localStorage.
+    }
+  };
 
   useEffect(() => initSmoothScroll(), []);
 
@@ -63,8 +80,8 @@ export default function App() {
       </AnimatePresence>
 
       <div className="grain" aria-hidden="true" />
-      <Cursor />
-      <Navbar ready={!loading} />
+      <Cursor enabled={cursorMode === "custom"} />
+      <Navbar ready={!loading} cursorMode={cursorMode} onCursorModeChange={changeCursorMode} />
 
       <main>
         <Hero ready={!loading} />
