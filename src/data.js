@@ -188,7 +188,7 @@ export const projects = [
     tags: ["React", "Node.js", "Express", "MongoDB"],
     github: "https://github.com/Vivek436/LMS-Frontend",
     api: "https://github.com/Vivek436/LMS-backend",
-    demo: "https://lms-frontend-app-fawn.vercel.app/",
+    demo: "https://lms-frontend-app2.vercel.app/",
     image: "lms.png",
     width: 1280,
     height: 639,
